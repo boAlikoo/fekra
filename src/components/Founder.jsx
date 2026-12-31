@@ -11,7 +11,7 @@ const FOUNDER_DESCRIPTION = [
 
 export default function Founder() {
   return (
-    <section id="founder" className="py-20 lg:py-28">
+    <section id="team" className="py-20 lg:py-28">
       <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-10 px-5 sm:px-8 md:grid-cols-12 md:gap-14">
         <Reveal className="mx-auto w-full max-w-md md:col-span-5">
           <div className="relative mr-4 mb-8">
@@ -30,7 +30,7 @@ export default function Founder() {
 
         <Reveal delay={150} className="text-left md:col-span-7">
           <p className="text-xs font-semibold tracking-[0.18em] text-[#1B3B8C] uppercase">
-            Meet the founder
+            Meet the team
           </p>
           <h2 className="mt-2 text-3xl font-bold text-[#1B3B8C] md:text-4xl">{FOUNDER_NAME}</h2>
           <p className="mt-1 text-base font-medium text-[#1F2937]/70">{FOUNDER_ROLE}</p>

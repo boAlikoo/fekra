@@ -4,6 +4,7 @@ import Mission from './components/Mission.jsx'
 import Projects from './components/Projects.jsx'
 import Founder from './components/Founder.jsx'
 import Donate from './components/Donate.jsx'
+import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 
 export default function App() {
@@ -16,6 +17,7 @@ export default function App() {
         <Projects />
         <Founder />
         <Donate />
+        <Contact />
       </main>
       <Footer />
     </>

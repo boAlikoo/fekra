@@ -4,7 +4,8 @@ const links = [
   { label: 'About', href: '#about' },
   { label: 'Mission', href: '#mission' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Founder', href: '#founder' },
+  { label: 'Team', href: '#team' },
+  { label: 'Contact', href: '#contact' },
 ]
 
 export default function Navbar() {
