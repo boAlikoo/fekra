@@ -2,19 +2,17 @@ import { useState } from 'react'
 import Reveal from './Reveal.jsx'
 import { Ring } from './Shapes.jsx'
 
-// TODO: replace with Fekra's real Whish number and payment link.
-const WHISH_PHONE = '+961 XX XXX XXX'
-const WHISH_PAYMENT_LINK = 'https://www.whish.money/'
-
-// The Copy button stays off until the X's above are replaced with digits.
-const phoneIsReady = !/x/i.test(WHISH_PHONE)
+const WHISH_NUMBER = '71353699'
+const WHISH_NUMBER_DISPLAY = '71 353 699'
+// The same link that is encoded in /images/whish-qr.png. Change both together.
+const WHISH_PAYMENT_LINK = 'https://whish.money/app/pay/WbAcnva1ZnF'
 
 export default function Donate() {
   const [status, setStatus] = useState('idle') // idle | copied | failed
 
   async function copyNumber() {
     try {
-      await navigator.clipboard.writeText(WHISH_PHONE)
+      await navigator.clipboard.writeText(WHISH_NUMBER)
       setStatus('copied')
     } catch {
       setStatus('failed')
@@ -46,32 +44,54 @@ export default function Donate() {
           <div className="rounded-2xl rounded-tl-[6rem] bg-white p-7 pt-14 text-ink sm:p-10 sm:pt-16">
             <h3 className="text-2xl font-extrabold text-brand">Donate with Whish Money</h3>
 
-            <p className="mt-6 text-sm font-semibold text-gray-600">Our Whish number</p>
-            <p dir="ltr" className="mt-1 text-2xl font-bold tracking-wide tabular-nums select-all sm:text-3xl">
-              {WHISH_PHONE}
-            </p>
+            <div className="mt-6 text-center">
+              <h4 className="text-lg font-bold">Scan the QR code</h4>
+              <img
+                src="/images/whish-qr.png"
+                alt="QR code to donate to Fekra with Whish Money"
+                width="795"
+                height="795"
+                className="mx-auto mt-3 w-full max-w-60 rounded-xl border border-line"
+              />
+              <p className="mt-3 leading-relaxed">
+                Scan it with your phone to pay with Whish. Already on your phone? Tap the button
+                below.
+              </p>
+              <a
+                href={WHISH_PAYMENT_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn mt-4 w-full bg-brand text-center text-white hover:-translate-y-0.5 hover:bg-brand-dark"
+              >
+                Open in Whish Money
+              </a>
+            </div>
 
-            <button
-              type="button"
-              onClick={copyNumber}
-              disabled={!phoneIsReady}
-              className="btn mt-5 w-full border border-brand text-brand enabled:hover:bg-tint disabled:cursor-not-allowed disabled:border-line disabled:text-gray-600"
-            >
-              <span aria-live="polite">{phoneIsReady ? copyLabel : 'Number coming soon'}</span>
-            </button>
-            <a
-              href={WHISH_PAYMENT_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn mt-3 w-full bg-brand text-center text-white hover:-translate-y-0.5 hover:bg-brand-dark"
-            >
-              Donate via Whish Money
-            </a>
+            <div className="my-7 flex items-center gap-4 text-sm font-semibold text-gray-600">
+              <span className="h-px flex-1 bg-line" />
+              or
+              <span className="h-px flex-1 bg-line" />
+            </div>
 
-            <p className="mt-6 border-t border-line pt-5 leading-relaxed">
-              Open the Whish Money app, choose Whish to Whish, and enter our number — or tap the
-              Donate button to open Whish directly.
-            </p>
+            <div className="text-center">
+              <h4 className="text-lg font-bold">Copy our Whish number</h4>
+              <p
+                dir="ltr"
+                className="mt-2 text-2xl font-bold tracking-wide tabular-nums select-all sm:text-3xl"
+              >
+                {WHISH_NUMBER_DISPLAY}
+              </p>
+              <button
+                type="button"
+                onClick={copyNumber}
+                className="btn mt-4 w-full border border-brand text-brand hover:bg-tint"
+              >
+                <span aria-live="polite">{copyLabel}</span>
+              </button>
+              <p className="mt-3 leading-relaxed">
+                Open the Whish Money app, choose Whish to Whish, and paste the number.
+              </p>
+            </div>
           </div>
         </Reveal>
       </div>
